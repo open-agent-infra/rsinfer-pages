@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RSInfer: Let AI agents improve your inference engine while it runs</title>
+  <meta name="description" content="RSInfer is an LLM serving engine built for AI agents to improve it live: code edits apply in seconds, safely, with clean rollback.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://rsinfer.ai/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="RSInfer: Let AI agents improve your inference engine while it runs">
+  <meta property="og:description" content="Live code edits in seconds. No restarts. Safe rollback. Evolved past hand-tuned engines.">
+  <meta property="og:url" content="https://rsinfer.ai/">
+  <meta property="og:image" content="https://rsinfer.ai/assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="RSInfer home"><img src="assets/logo.png" alt="RSInfer" width="128" height="53"></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="anchor" href="#why">Why</a>
+      <a class="anchor" href="#idea">Core Idea</a>
+      <a class="anchor" href="#results">Results</a>
+      <a href="/packages/">Packages</a>
+      <a href="https://arxiv.org/abs/2612.05815">Paper</a>
+      <a class="nav-gh" href="https://github.com/open-agent-infra/RSInfer">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Recursive Self-Improvement for LLM serving</p>
+      <h1>Let AI agents improve <br>your inference engine <br><span class="hl">while it runs.</span></h1>
+      <p class="lead">AI agents are becoming the systems engineers. RSInfer lets them rewrite schedulers and GPU kernels on a running engine in seconds, with no restart.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="/packages/">Explore Packages <span aria-hidden="true">→</span></a>
+        <a class="btn" href="https://arxiv.org/abs/2612.05815">Read the Paper</a>
+        <a class="btn" href="https://github.com/open-agent-infra/RSInfer">GitHub</a>
+      </div>
+
+      <ul class="stats">
+        <li><b>1–2 s</b><span>to apply a code edit<br>32–99× faster than a restart</span></li>
+        <li><b>0</b><span>restarts across<br>95 live updates</span></li>
+        <li><b>+19–32%</b><span>throughput on unseen<br>256K agent traces</span></li>
+        <li><b>1.74×</b><span>peak throughput on<br>a 1.0T MoE model</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="section alt" id="why">
+    <div class="wrap">
+      <p class="kicker">Why</p>
+      <h2>Agents edit every few minutes. <br>Today's engines weren't built for that.</h2>
+      <div class="grid3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">⏱</div>
+          <h3>Too slow</h3>
+          <p>A 10-line change means reloading hundreds of GB of weights. Minutes per try.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">⚠</div>
+          <h3>Unsafe</h3>
+          <p>Patching a live engine can quietly run stale GPU code. Wrong answers, no errors.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">?</div>
+          <h3>Hard to trust</h3>
+          <p>Leftovers from earlier tries pile up, so a speed-up may not be real.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core idea -->
+  <section class="section" id="idea">
+    <div class="wrap">
+      <p class="kicker">Core Idea</p>
+      <h2>Keep the state. Swap the logic.</h2>
+      <p class="sub">Heavy GPU state stays put. The code around it becomes small, swappable units.</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 640 330" role="img" aria-labelledby="dg-title">
+          <title id="dg-title">Logic units reload in seconds on top of resident GPU state</title>
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#0E837B"/>
+            </marker>
+          </defs>
+
+          <!-- new unit dropping in -->
+          <g>
+            <rect x="350" y="14" width="120" height="50" rx="10" fill="#E4F4F1" stroke="#0E837B" stroke-width="1.6"/>
+            <text x="410" y="44" text-anchor="middle" class="t-unit" fill="#0E837B">Kernel v2</text>
+            <line x1="410" y1="70" x2="410" y2="104" stroke="#0E837B" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arr)"/>
+            <text x="482" y="92" class="t-note" fill="#0E837B">apply · ~1 s</text>
+          </g>
+
+          <!-- logic units -->
+          <text x="40" y="104" class="t-label">LOGIC UNITS · reload in seconds</text>
+          <rect x="40"  y="116" width="120" height="58" rx="10" fill="#EEF4FC" stroke="#9DB8DE" stroke-width="1.4"/>
+          <text x="100" y="150" text-anchor="middle" class="t-unit">Scheduler</text>
+          <rect x="195" y="116" width="120" height="58" rx="10" fill="#EEF4FC" stroke="#9DB8DE" stroke-width="1.4"/>
+          <text x="255" y="150" text-anchor="middle" class="t-unit">Model</text>
+          <rect x="350" y="116" width="120" height="58" rx="10" fill="#FFFFFF" stroke="#0E837B" stroke-width="1.6" stroke-dasharray="5 4"/>
+          <text x="410" y="150" text-anchor="middle" class="t-unit" fill="#7A8AA0">Kernel v1</text>
+          <rect x="505" y="116" width="95" height="58" rx="10" fill="#EEF4FC" stroke="#9DB8DE" stroke-width="1.4"/>
+          <text x="552" y="150" text-anchor="middle" class="t-unit">Policy</text>
+
+          <!-- microkernel -->
+          <rect x="40" y="192" width="560" height="26" rx="8" fill="#F4F6F9" stroke="#D6DEE8"/>
+          <text x="320" y="209" text-anchor="middle" class="t-small">tiny, stable core: checks every change, all GPUs switch together</text>
+
+          <!-- state -->
+          <rect x="40" y="234" width="560" height="80" rx="12" fill="#14284B"/>
+          <text x="62" y="260" class="t-label" fill="#B9C7DC">GPU STATE · stays resident</text>
+          <g class="chips">
+            <rect x="62"  y="272" width="120" height="28" rx="14" fill="#22396A"/>
+            <text x="122" y="291" text-anchor="middle" class="t-chip">Weights</text>
+            <rect x="194" y="272" width="120" height="28" rx="14" fill="#22396A"/>
+            <text x="254" y="291" text-anchor="middle" class="t-chip">KV cache</text>
+            <rect x="326" y="272" width="140" height="28" rx="14" fill="#22396A"/>
+            <text x="396" y="291" text-anchor="middle" class="t-chip">Communicators</text>
+            <rect x="478" y="272" width="100" height="28" rx="14" fill="#22396A"/>
+            <text x="528" y="291" text-anchor="middle" class="t-chip">Memory</text>
+          </g>
+        </svg>
+      </figure>
+
+      <div class="grid3">
+        <article class="card pillar">
+          <span class="tag">Fast</span>
+          <h3>State stays, logic reloads</h3>
+          <p>Only the edited unit reloads. Weights and caches never leave the GPU.</p>
+        </article>
+        <article class="card pillar">
+          <span class="tag">Safe</span>
+          <h3>Rebuild only what's affected</h3>
+          <p>RSInfer knows what each edit touches. All GPUs commit together, or roll back together.</p>
+        </article>
+        <article class="card pillar">
+          <span class="tag">Accountable</span>
+          <h3>Clean undo, fresh proof</h3>
+          <p>Every version is tracked. Failed tries leave no trace; winners are re-checked from a cold start.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="section alt" id="results">
+    <div class="wrap">
+      <p class="kicker">Results</p>
+      <h2>Agents evolved it past hand-tuned engines.</h2>
+      <p class="sub">Three autonomous runs, 4–12 hours each, from 27B to 1.0T parameters.</p>
+      <div class="grid3">
+        <article class="card result">
+          <p class="model">Qwen3.8-27B <span>1 GPU</span></p>
+          <p class="big">3.0×</p>
+          <p>lower cached time-to-first-token than SGLang</p>
+        </article>
+        <article class="card result">
+          <p class="model">DeepSeek-V4.1 <span>4 GPUs</span></p>
+          <p class="big">+19–32%</p>
+          <p>throughput vs. DeepInfer on unseen 256K agent traces</p>
+        </article>
+        <article class="card result">
+          <p class="model">MiMo-V2.6 <span>4 GPUs · 12 h unattended</span></p>
+          <p class="big">1.74×</p>
+          <p>peak throughput vs. SGLang</p>
+        </article>
+      </div>
+      <p class="more"><a href="https://arxiv.org/abs/2612.05815">Full evaluation in the paper →</a></p>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section class="section" id="packages">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Packages</p>
+        <h2>A tiny core. <br>Everything else is a package.</h2>
+        <p class="sub left">Models, kernels and features install on demand. Wins found by agents ship as new versions.</p>
+        <a class="btn btn-primary" href="/packages/">Browse the Registry <span aria-hidden="true">→</span></a>
+      </div>
+      <pre class="code"><code><span class="c"># point at the public registry</span>
+rsinfer pkg config set-registry \
+  https://open-agent-infra.github.io/rsinfer-packages
+
+<span class="c"># install a model, then serve</span>
+rsinfer pkg install qwen38 -w ./ws
+rsinfer serve /path/to/model --workspace ./ws</code></pre>
+    </div>
+  </section>
+
+  <!-- Cite -->
+  <section class="section alt cite">
+    <div class="wrap">
+      <div class="cite-head">
+        <h2>Cite RSInfer</h2>
+        <button class="btn btn-small" id="copy" type="button">Copy BibTeX</button>
+      </div>
+<pre class="code light" id="bib"><code>@misc{wu2026rsinfer,
+  title         = {RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers},
+  author        = {Tianyuan Wu and Wei Gao and Ruibo Fan and Chaokun Chang and Hanfeng Lu and Yuechen Tao and Yinghao Yu and Wei Wang},
+  year          = {2026},
+  eprint        = {2612.05815},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.DC},
+  url           = {https://arxiv.org/abs/2612.05815}
+}</code></pre>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Open Agent Infra · Apache-2.0</span>
+    <nav aria-label="Footer">
+      <a href="/packages/">Packages</a>
+      <a href="https://arxiv.org/abs/2612.05815">Paper</a>
+      <a href="https://github.com/open-agent-infra/RSInfer">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("copy").addEventListener("click", function () {
+    var btn = this;
+    navigator.clipboard.writeText(document.getElementById("bib").innerText).then(function () {
+      btn.textContent = "Copied ✓";
+      setTimeout(function () { btn.textContent = "Copy BibTeX"; }, 1600);
+    });
+  });
+</script>
+</body>
+</html>
