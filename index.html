@@ -12,7 +12,7 @@
   <meta property="og:description" content="Live code edits in seconds. No restarts. Safe rollback. Evolved past hand-tuned engines.">
   <meta property="og:url" content="https://rsinfer.ai/">
   <meta property="og:image" content="https://rsinfer.ai/assets/logo.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
@@ -88,6 +88,14 @@
       <figure class="diagram">
         <svg viewBox="0 0 640 400" role="img" aria-labelledby="dg-title">
           <title id="dg-title">An AI agent swaps one unit of engine code in about a second while GPU state stays loaded</title>
+          <style>
+            .t-unit { font: 600 15px Inter, -apple-system, "Segoe UI", sans-serif; fill: #14284b; }
+            .t-sub { font: 500 11.5px Inter, -apple-system, "Segoe UI", sans-serif; fill: #7a8aa0; }
+            .t-label { font: 600 11px Inter, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.08em; fill: #7a8aa0; }
+            .t-small { font: 500 12.5px Inter, -apple-system, "Segoe UI", sans-serif; fill: #7a8aa0; }
+            .t-note { font: 600 13px Inter, -apple-system, "Segoe UI", sans-serif; }
+            .t-chip { font: 500 13px Inter, -apple-system, "Segoe UI", sans-serif; fill: #dbe5f3; }
+          </style>
           <defs>
             <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M0 0 L10 5 L0 10 z" fill="#0E837B"/>
@@ -95,34 +103,34 @@
           </defs>
 
           <!-- new version written by the agent -->
-          <rect x="32" y="18" width="126" height="60" rx="10" fill="#E4F4F1" stroke="#0E837B" stroke-width="1.6"/>
-          <text x="95" y="44" text-anchor="middle" class="t-unit" fill="#0E837B">Scheduler</text>
-          <text x="95" y="64" text-anchor="middle" class="t-sub" fill="#0E837B">Unit A · new version</text>
+          <rect x="32" y="18" width="132" height="60" rx="10" fill="#E4F4F1" stroke="#0E837B" stroke-width="1.6"/>
+          <text x="98" y="44" text-anchor="middle" class="t-unit" fill="#0E837B">Scheduler</text>
+          <text x="98" y="64" text-anchor="middle" class="t-sub" fill="#0E837B">Unit A · new version</text>
 
-          <line x1="300" y1="48" x2="168" y2="48" stroke="#0E837B" stroke-width="1.6" marker-end="url(#arr)"/>
+          <line x1="300" y1="48" x2="174" y2="48" stroke="#0E837B" stroke-width="1.6" marker-end="url(#arr)"/>
           <rect x="304" y="30" width="200" height="36" rx="18" fill="#FFFFFF" stroke="#D6DEE8"/>
           <text x="404" y="53" text-anchor="middle" class="t-note" fill="#14284B">AI agent edits the scheduler</text>
 
-          <line x1="95" y1="84" x2="95" y2="122" stroke="#0E837B" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arr)"/>
-          <text x="108" y="108" class="t-note" fill="#0E837B">swapped in 1–2 s</text>
+          <line x1="98" y1="84" x2="98" y2="122" stroke="#0E837B" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arr)"/>
+          <text x="110" y="100" class="t-note" fill="#0E837B">swapped in 1–2 s</text>
 
           <!-- engine code units -->
-          <text x="608" y="118" text-anchor="end" class="t-label">ENGINE CODE · SMALL UNITS, EACH RELOADS ON ITS OWN</text>
-          <rect x="32" y="130" width="126" height="62" rx="10" fill="#FFFFFF" stroke="#0E837B" stroke-width="1.6" stroke-dasharray="5 4"/>
-          <text x="95" y="157" text-anchor="middle" class="t-unit" fill="#7A8AA0">Scheduler</text>
-          <text x="95" y="177" text-anchor="middle" class="t-sub">Unit A · old version</text>
+          <text x="608" y="122" text-anchor="end" class="t-label">ENGINE CODE · SMALL UNITS, EACH RELOADS ON ITS OWN</text>
+          <rect x="32" y="130" width="132" height="62" rx="10" fill="#FFFFFF" stroke="#0E837B" stroke-width="1.6" stroke-dasharray="5 4"/>
+          <text x="98" y="157" text-anchor="middle" class="t-unit" fill="#7A8AA0">Scheduler</text>
+          <text x="98" y="177" text-anchor="middle" class="t-sub">Unit A · old version</text>
 
-          <rect x="182" y="130" width="126" height="62" rx="10" fill="#EEF4FC" stroke="#9DB8DE" stroke-width="1.4"/>
-          <text x="245" y="157" text-anchor="middle" class="t-unit">Model</text>
-          <text x="245" y="177" text-anchor="middle" class="t-sub">Unit B</text>
+          <rect x="180" y="130" width="132" height="62" rx="10" fill="#EEF4FC" stroke="#9DB8DE" stroke-width="1.4"/>
+          <text x="246" y="157" text-anchor="middle" class="t-unit">Model</text>
+          <text x="246" y="177" text-anchor="middle" class="t-sub">Unit B</text>
 
-          <rect x="332" y="130" width="126" height="62" rx="10" fill="#EEF4FC" stroke="#9DB8DE" stroke-width="1.4"/>
-          <text x="395" y="157" text-anchor="middle" class="t-unit">Kernels</text>
-          <text x="395" y="177" text-anchor="middle" class="t-sub">Unit C</text>
+          <rect x="328" y="130" width="132" height="62" rx="10" fill="#EEF4FC" stroke="#9DB8DE" stroke-width="1.4"/>
+          <text x="394" y="157" text-anchor="middle" class="t-unit">Kernels</text>
+          <text x="394" y="177" text-anchor="middle" class="t-sub">Unit C</text>
 
-          <rect x="482" y="130" width="126" height="62" rx="10" fill="#EEF4FC" stroke="#9DB8DE" stroke-width="1.4"/>
-          <text x="545" y="157" text-anchor="middle" class="t-unit">Cache policy</text>
-          <text x="545" y="177" text-anchor="middle" class="t-sub">Unit D</text>
+          <rect x="476" y="130" width="132" height="62" rx="10" fill="#EEF4FC" stroke="#9DB8DE" stroke-width="1.4"/>
+          <text x="542" y="157" text-anchor="middle" class="t-unit">Cache policy</text>
+          <text x="542" y="177" text-anchor="middle" class="t-sub">Unit D</text>
 
           <!-- stable core -->
           <rect x="32" y="208" width="576" height="28" rx="8" fill="#F4F6F9" stroke="#D6DEE8"/>
